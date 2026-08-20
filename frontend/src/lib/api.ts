@@ -1,7 +1,10 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 
-const API_BASE_URL =
-  (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000/api';
+const RAW_API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:8000';
+const API_BASE_URL = (() => {
+  const trimmed = RAW_API_URL.replace(/\/+$/g, '');
+  return `${trimmed}/api`;
+})();
 
 export const api: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
