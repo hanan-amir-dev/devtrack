@@ -74,12 +74,18 @@ class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):
         email = attrs.get("email")
         password = attrs.get("password")
 
-        try:
-            user = User.objects.get(email__iexact=email)
-        except User.DoesNotExist:
+        users = User.objects.filter(email__iexact=email).order_by("id")
+        user = users.first()
+
+        if user is None:
             raise serializers.ValidationError(
                 {"detail": "No active account found with the given credentials."}
-            ) from None
+            )
+
+        if users.count() > 1:
+            raise serializers.ValidationError(
+                {"detail": "Multiple accounts found for this email. Please contact support."}
+            )
 
         attrs["username"] = user.username
         data = super().validate(attrs)
