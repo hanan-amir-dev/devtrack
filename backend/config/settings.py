@@ -87,15 +87,16 @@ DATABASES = {
 
 CORS_ALLOWED_ORIGINS = config(
     "CORS_ALLOWED_ORIGINS",
-    default="http://localhost:5173,http://127.0.0.1:5173,https://devtrack78.vercel.app",
+    default="http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,https://devtrack78.vercel.app",
     cast=Csv(),
 )
-CORS_ALLOW_CREDENTIALS = True
+# JWT auth uses Authorization headers, so credentials are not required here.
+CORS_ALLOW_CREDENTIALS = False
 
 # CSRF trusted origins (include production frontend origin)
 CSRF_TRUSTED_ORIGINS = config(
     "CSRF_TRUSTED_ORIGINS",
-    default="https://devtrack78.vercel.app,http://localhost:5173,http://127.0.0.1:5173",
+    default="https://devtrack78.vercel.app,http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173",
     cast=Csv(),
 )
 
